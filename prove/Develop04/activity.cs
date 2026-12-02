@@ -8,6 +8,8 @@ public class Activity
         public string _description;
         public int _duration;
 
+        /// Shows inheritance, since this is the base class for the other activities. Spinner and 
+        /// timer are also are used in the other activities.
         public Activity(string name, string description, int duration)
         {
             _name = name;
@@ -19,7 +21,7 @@ public class Activity
         {
             Console.WriteLine($"Welcome to the {_name} activity.");
             Console.WriteLine(_description);
-            Console.WriteLine($"How long do you want this activity last?");
+            Console.WriteLine($"How long do you want this activity last (in seconds)?");
             string durationInput = Console.ReadLine();
             _duration = int.Parse(durationInput);
 
@@ -30,7 +32,6 @@ public class Activity
         public void DisplayEndingMessage()
     {
         Console.WriteLine();
-        Console.WriteLine("Well done!!");
         ShowSpinner(_duration);
         Console.WriteLine($"You have completed another {_duration} seconds of the {_name} Activity.");
         ShowSpinner(3);
@@ -69,7 +70,6 @@ public class Activity
                 i = 0;
             }
         }
-        Console.WriteLine("done");
     }
 
     public void ShowCountdown(int seconds)

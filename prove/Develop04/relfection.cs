@@ -8,8 +8,9 @@ public class ReflectionActivity : Activity
     private Random _random;
 
     public ReflectionActivity()
-        : base("Reflection Activity", "This activity will help you to reflect on your experiences.", 0)
+        : base("Reflection Activity", "This activity will help you to reflect on your life experiences.", 0)
     {
+        /// This time the constructor is not empty
         _random = new Random();
         _prompts = new List<string>
         {
@@ -26,6 +27,7 @@ public class ReflectionActivity : Activity
             "How did this experience affect you?",
             "What would you do differently next time?"
         };
+    
     }
 
     public void Run()
@@ -38,11 +40,11 @@ public class ReflectionActivity : Activity
         Console.WriteLine();
         Console.WriteLine($" --- {prompt} ---");
         Console.WriteLine();
-        Console.WriteLine("When you have something in mind, press Enter to continue.");
+        Console.WriteLine("Press Enter to continue.");
         Console.ReadLine();
 
-        Console.WriteLine("Now ponder on each of the following questions as they relate to this experience.");
-        Console.Write("You may begin in: ");
+        Console.WriteLine("Ponder on each of the following.");
+        Console.Write("Beginning in: ");
         ShowCountdown(5);
         Console.WriteLine();
 
@@ -50,7 +52,8 @@ public class ReflectionActivity : Activity
         while (DateTime.Now < endTime)
         {
             string question = _questions[_random.Next(_questions.Count)];
-            Console.Write($"\n> {question} ");
+            Console.WriteLine();
+            Console.Write($"> {question} ");
             ShowSpinner(5);
         }
 

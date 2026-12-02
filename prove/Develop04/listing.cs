@@ -5,19 +5,19 @@ public class ListingActivity : Activity
 {
     private List<string> _items = new List<string>
     {
-        "Who are people you admire?",
+        "Who are people you want to be like",
         "What are your goals?",
         "What are your strengths?",
         "What are your weaknesses?",
-        "What are your values?"
+        "What are your values?",
+        "What are your dreams?"
     };
 
     private Random _random = new Random();
 
     public ListingActivity()
-        : base("Listing Activity", "This activity will help you to list things that are important to you.", 0)
-    {
-    }
+        : base("Listing Activity", "This activity will help you to make lists that you find important to you.", 0)
+    {}
 
     public void Run()
     {
@@ -25,7 +25,7 @@ public class ListingActivity : Activity
 
         string prompt = _items[_random.Next(_items.Count)];
         Console.WriteLine();
-        Console.WriteLine("List as many responses as you can to the following prompt:");
+        Console.WriteLine("List as many responses as you can to the following:");
         Console.WriteLine($" --- {prompt} ---");
         Console.Write("You may begin in: ");
         ShowCountdown(5);
@@ -44,7 +44,7 @@ public class ListingActivity : Activity
             }
         }
 
-        Console.WriteLine($"You listed {responses.Count} items!");
+        Console.WriteLine($"You listed {responses.Count} items");
         DisplayEndingMessage();
     }
 }

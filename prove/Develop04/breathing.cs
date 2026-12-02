@@ -1,19 +1,31 @@
 using System;
+using System.Collections.Generic;
 
 public class BreathingActivity : Activity
 {
+        // Extra effort was adding a list of imagery to think about while breathing.
+        private List<string> _items = new List<string>
+    {
+        "Think of the calm ocean breeze while you breathe while on a hammock.",
+        "Imagine a peaceful forest while you breathe.",
+        "Imagine a sitting on a rocking chair looking out at the sunset while you breathe."
+    };
+
+    private Random _random = new Random();
+
     public BreathingActivity() 
-    : base("Breathing Activity", "This activity will help you to breathe deeply and calmly.", 0)
+    : base("Breathing Activity", "This activity will help you to breathe in and out.", 0)
     {}
-    // I got help from a classmate and they told me to use base, but I was confused
-    // at first as to why the constructor was empty. I learned that
-    // if I had to put something like _prompts or _questions
+    // Learned that if I had to put something like _prompts or _questions
     // then I would put them within the constructor instead of leaving it empty.
-
-
     public void DisplayBreathing()
     {
         DisplayBeginningMessage();
+        
+        string prompt = _items[_random.Next(_items.Count)];
+        Console.WriteLine();
+        Console.WriteLine(prompt);
+        Console.WriteLine();
         Run();
         DisplayEndingMessage();
     }
@@ -38,7 +50,11 @@ public void Run()
             }
             Console.WriteLine();
 
+            
             isBreathingIn = !isBreathingIn;
+
+            // Found out that without this line it only says "breathing in" for the entire
+            // duration.
         }
 
         Console.WriteLine("Breathing session completed.");

@@ -1,5 +1,7 @@
 using System;
 
+
+
 class Program
 {
     static void Main(string[] args)
@@ -16,11 +18,8 @@ class Program
             Console.Write("Select a menu option: ");
             string choiceInput = Console.ReadLine();
 
-            if (!int.TryParse(choiceInput, out int option))
-            {
-                Console.WriteLine("Please enter a number from 1 to 4.");
-                continue;
-            }
+
+            int option = int.Parse(choiceInput);
 
             if (option == 1)
             {
@@ -39,12 +38,9 @@ class Program
             }
             else if (option == 4)
             {
-                return;
+                break;
             }
-            else
-            {
-                Console.WriteLine("Invalid option. Choose 1 through 4.");
             }
+
         }
     }
-}
