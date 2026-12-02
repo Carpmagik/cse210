@@ -9,7 +9,7 @@ class Program
         Scripture[] scriptures =
         {
             // I tried to reuse the starting code (like 'while(true)') from the journal assignment.
-            // I learned about collection initializers because I wanted to add a random verses
+            // I learned about collection initializers because I wanted to add random verses
             // each time the programe starts
             new Scripture(
                 new Reference("2 Nephi", 2, 25),
