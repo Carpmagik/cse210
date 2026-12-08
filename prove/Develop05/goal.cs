@@ -16,7 +16,8 @@ public abstract class Goal
         "Future you is already cheering you on!",
         "Practice makes perfect",
         "One check at a time",
-        "Keep going!"
+        "Keep going!",
+        "You got this"
     };
 
     public Goal(string name, string description, int points)
