@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-//Extra effort was adding motivational quotes everytime you create a goal..
+//Extra effort was adding motivational quotes everytime you create a goal
 public abstract class Goal
 {
     protected string _name;
@@ -13,11 +13,11 @@ public abstract class Goal
 
     private static List<string> _quotes = new List<string>
     {
-        "Future you is already cheering you on!",
         "Practice makes perfect",
         "One check at a time",
         "Keep going!",
-        "You got this"
+        "You got this",
+        "Stay motivated!"
     };
 
     public Goal(string name, string description, int points)
