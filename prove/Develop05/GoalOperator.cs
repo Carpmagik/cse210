@@ -2,11 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 
-public class GoalManager
+public class GoalOperator
 {
     private List<Goal> _goals = new List<Goal>();
     private int _score = 0;
 
+
+    // I reused this menu method from the previous assignments
     public void Start()
     {
         while (true)
@@ -57,6 +59,7 @@ public class GoalManager
         }
     }
 
+    
     public void CreateGoal()
     {
         Console.WriteLine("The types of Goals are:");
@@ -75,14 +78,17 @@ public class GoalManager
 
         Console.Write("What is the amount of points associated with this goal? ");
         int points = int.Parse(Console.ReadLine());
+        Goal newGoal = null;
 
         if (goalType == 1)
         {
-            _goals.Add(new SimpleGoal(name, description, points));
+            newGoal = new SimpleGoal(name, description, points);
+            _goals.Add(newGoal);
         }
         else if (goalType == 2)
         {
-            _goals.Add(new EternalGoal(name, description, points));
+            newGoal = new EternalGoal(name, description, points);
+            _goals.Add(newGoal);
         }
         else if (goalType == 3)
         {
@@ -92,7 +98,12 @@ public class GoalManager
             Console.Write("What is the bonus for accomplishing it that many times? ");
             int bonus = int.Parse(Console.ReadLine());
 
-            _goals.Add(new ChecklistGoal(name, description, points, target, bonus));
+            newGoal = new ChecklistGoal(name, description, points, target, bonus);
+            _goals.Add(newGoal);
+        }
+        if (newGoal != null)
+        {
+            Console.WriteLine($"\nGoal created! \"{newGoal.GetFunQuip()}\"");
         }
     }
 

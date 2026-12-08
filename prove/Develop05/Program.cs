@@ -2,7 +2,7 @@ public class Program
 {
     public static void Main(string[] args)
     {
-        GoalManager manager = new GoalManager();
+        GoalOperator manager = new GoalOperator();
         manager.Start();
     }
 }
